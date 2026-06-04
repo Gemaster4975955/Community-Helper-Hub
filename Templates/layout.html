@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Community Safety Hub</title>
+
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        nav { background: #222; padding: 10px; }
+        nav a { color: white; margin-right: 15px; text-decoration: none; }
+        .container { padding: 20px; }
+        .card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/module/emergency">Emergency</a>
+    <a href="/module/alerts">Alerts</a>
+    <a href="/module/community">Community</a>
+    <a href="/module/events">Events</a>
+    <a href="/module/news">News</a>
+    <a href="/module/traffic">Traffic</a>
+    <a href="/module/transit">Transit</a>
+    <a href="/module/weather">Weather</a>
+</nav>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

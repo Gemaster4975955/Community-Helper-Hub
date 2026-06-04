@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>{{ module|capitalize }}</h1>
+
+<div id="output">Loading...</div>
+
+<script>
+    const moduleName = "{{ module }}";
+
+    const endpoints = {
+        emergency: "/emergency/resources",
+        alerts: "/alerts",
+        community: "/community",
+        events: "/events",
+        news: "/news",
+        traffic: "/traffic",
+        transit: "/transit",
+        weather: "/weather"
+    };
+
+    const endpoint = endpoints[moduleName];
+
+    if (!endpoint) {
+        document.getElementById("output").innerText = "Unknown module.";
+    } else {
+        fetch(endpoint)
+            .then(r => r.json())
+            .then(data => {
+                const container = document.getElementById("output");
+                container.innerHTML = "";
+
+                if (typeof data === "object") {
+                    Object.entries(data).forEach(([key, value]) => {
+                        const card = document.createElement("div");
+                        card.className = "card";
+                        card.innerHTML = `
+                            <h3>${key}</h3>
+                            <pre>${JSON.stringify(value, null, 2)}</pre>
+                        `;
+                        container.appendChild(card);
+                    });
+                } else {
+                    container.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                }
+            })
+            .catch(() => {
+                document.getElementById("output").innerText = "Failed to load data.";
+            });
+    }
+</script>
+
+{% endblock %}
